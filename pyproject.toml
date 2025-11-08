@@ -1,0 +1,18 @@
+[tool.poetry]
+name = "aop-design-app"
+version = "1.0.0"
+description = "AI-powered all-over print design automation for clothing"
+authors = ["Your Name"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+flask = "^3.0.0"
+flask-cors = "^4.0.0"
+pillow = "^10.1.0"
+numpy = "^1.26.0"
+opencv-python-headless = "^4.8.0"
+werkzeug = "^3.0.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

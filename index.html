@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All-Over Print Design Studio - AI-Powered Garment Designer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="url(#gradient)"/>
+                    <path d="M10 15L20 10L30 15V25L20 30L10 25V15Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#667eea"/>
+                            <stop offset="100%" stop-color="#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>AOP Design Studio</h1>
+            </div>
+            <p class="tagline">AI-Powered All-Over Print Designer</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Step Indicator -->
+            <div class="steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Upload Image</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Select Garment</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Preview & Download</div>
+                </div>
+            </div>
+
+            <!-- Upload Section -->
+            <section id="upload-section" class="section active">
+                <div class="upload-container">
+                    <div class="upload-area" id="upload-area">
+                        <svg class="upload-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                        </svg>
+                        <h2>Upload Your Design Image</h2>
+                        <p>Drag & drop your image here, or click to browse</p>
+                        <p class="file-info">Supports: JPG, PNG, GIF (Max 10MB)</p>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                        <button class="btn-primary" id="browse-btn">Browse Files</button>
+                    </div>
+                    
+                    <!-- Image Preview -->
+                    <div class="image-preview" id="image-preview" style="display: none;">
+                        <div class="preview-header">
+                            <h3>Uploaded Image</h3>
+                            <button class="btn-secondary" id="change-image-btn">Change Image</button>
+                        </div>
+                        <img id="preview-img" src="" alt="Preview">
+                        <div class="image-info" id="image-info"></div>
+                        <button class="btn-primary btn-large" id="analyze-btn">
+                            Analyze Image & Suggest Garments
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Garment Selection Section -->
+            <section id="garment-section" class="section" style="display: none;">
+                <div class="garment-container">
+                    <div class="section-header">
+                        <h2>Select Garment Type</h2>
+                        <p id="ai-recommendation" class="ai-recommendation"></p>
+                    </div>
+
+                    <div class="garment-grid">
+                        <div class="garment-card" data-garment="hoodie">
+                            <div class="garment-icon">👕</div>
+                            <h3>Hoodie</h3>
+                            <p>Front, back & sleeves</p>
+                            <span class="recommended-badge" style="display: none;">AI Recommended</span>
+                        </div>
+                        <div class="garment-card" data-garment="tshirt">
+                            <div class="garment-icon">👔</div>
+                            <h3>T-Shirt</h3>
+                            <p>Front & back design</p>
+                            <span class="recommended-badge" style="display: none;">AI Recommended</span>
+                        </div>
+                        <div class="garment-card" data-garment="sweatpants">
+                            <div class="garment-icon">👖</div>
+                            <h3>Sweatpants</h3>
+                            <p>Full leg coverage</p>
+                            <span class="recommended-badge" style="display: none;">AI Recommended</span>
+                        </div>
+                        <div class="garment-card" data-garment="shorts">
+                            <div class="garment-icon">🩳</div>
+                            <h3>Shorts</h3>
+                            <p>All-over design</p>
+                            <span class="recommended-badge" style="display: none;">AI Recommended</span>
+                        </div>
+                        <div class="garment-card" data-garment="tank">
+                            <div class="garment-icon">🎽</div>
+                            <h3>Tank Top</h3>
+                            <p>Front & back</p>
+                            <span class="recommended-badge" style="display: none;">AI Recommended</span>
+                        </div>
+                        <div class="garment-card" data-garment="joggers">
+                            <div class="garment-icon">👟</div>
+                            <h3>Joggers</h3>
+                            <p>Athletic fit</p>
+                            <span class="recommended-badge" style="display: none;">AI Recommended</span>
+                        </div>
+                    </div>
+
+                    <div class="customization-panel" id="customization-panel" style="display: none;">
+                        <h3>Customize Your Design</h3>
+                        <div class="options-grid">
+                            <div class="option">
+                                <label>Design Position</label>
+                                <select id="position-select">
+                                    <option value="center">Centered</option>
+                                    <option value="top">Top Aligned</option>
+                                    <option value="bottom">Bottom Aligned</option>
+                                    <option value="full">Full Coverage</option>
+                                </select>
+                            </div>
+                            <div class="option">
+                                <label>Design Scale</label>
+                                <input type="range" id="scale-slider" min="50" max="150" value="100">
+                                <span id="scale-value">100%</span>
+                            </div>
+                            <div class="option">
+                                <label>Orientation</label>
+                                <select id="orientation-select">
+                                    <option value="0">Portrait (0°)</option>
+                                    <option value="90">Landscape (90°)</option>
+                                    <option value="180">Inverted (180°)</option>
+                                    <option value="270">Landscape Flip (270°)</option>
+                                </select>
+                            </div>
+                            <div class="option">
+                                <label>Color Enhancement</label>
+                                <input type="range" id="saturation-slider" min="50" max="150" value="100">
+                                <span id="saturation-value">100%</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary btn-large" id="generate-btn">
+                            Generate Print-Ready Design
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preview & Download Section -->
+            <section id="preview-section" class="section" style="display: none;">
+                <div class="preview-container">
+                    <div class="section-header">
+                        <h2>Your All-Over Print Design</h2>
+                        <p>Review your design and download print-ready files</p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div class="loading-state" id="loading-state">
+                        <div class="spinner"></div>
+                        <h3>Generating Your Design...</h3>
+                        <p id="loading-status">Processing image...</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="results" id="results" style="display: none;">
+                        <div class="preview-grid">
+                            <div class="preview-item">
+                                <h4>Mockup Preview</h4>
+                                <img id="mockup-preview" src="" alt="Mockup">
+                                <button class="btn-download" data-download="mockup">
+                                    Download Mockup
+                                </button>
+                            </div>
+                            <div class="preview-item">
+                                <h4>Print Template</h4>
+                                <img id="template-preview" src="" alt="Template">
+                                <button class="btn-download" data-download="template">
+                                    Download Template
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="technical-specs">
+                            <h4>Technical Specifications</h4>
+                            <div class="specs-grid" id="specs-grid">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn-secondary" id="back-to-garments">
+                                Try Different Garment
+                            </button>
+                            <button class="btn-primary" id="download-all-btn">
+                                Download All Files (ZIP)
+                            </button>
+                            <button class="btn-secondary" id="start-over-btn">
+                                Start New Design
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by AI • All-Over Print Design Studio • © 2024</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

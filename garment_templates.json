@@ -1,0 +1,180 @@
+{
+  "hoodie": {
+    "name": "All-Over Print Hoodie",
+    "dimensions": {
+      "width": 4800,
+      "height": 6000,
+      "dpi": 300
+    },
+    "print_areas": {
+      "front": {
+        "top_left": [400, 800],
+        "top_right": [2400, 800],
+        "bottom_left": [400, 3200],
+        "bottom_right": [2400, 3200]
+      },
+      "back": {
+        "top_left": [2600, 800],
+        "top_right": [4600, 800],
+        "bottom_left": [2600, 3200],
+        "bottom_right": [4600, 3200]
+      },
+      "left_sleeve": {
+        "top_left": [200, 3400],
+        "top_right": [1200, 3400],
+        "bottom_left": [200, 5800],
+        "bottom_right": [1200, 5800]
+      },
+      "right_sleeve": {
+        "top_left": [3800, 3400],
+        "top_right": [4800, 3400],
+        "bottom_left": [3800, 5800],
+        "bottom_right": [4800, 5800]
+      }
+    },
+    "seam_zones": [
+      {"x": 1400, "y": 0, "width": 100, "height": 6000, "name": "center_front"},
+      {"x": 3600, "y": 0, "width": 100, "height": 6000, "name": "center_back"}
+    ],
+    "bleed": 50,
+    "recommended_for": ["characters", "detailed_artwork", "portraits", "complex_designs"]
+  },
+  "tshirt": {
+    "name": "All-Over Print T-Shirt",
+    "dimensions": {
+      "width": 4000,
+      "height": 5000,
+      "dpi": 300
+    },
+    "print_areas": {
+      "front": {
+        "top_left": [400, 600],
+        "top_right": [1900, 600],
+        "bottom_left": [400, 2800],
+        "bottom_right": [1900, 2800]
+      },
+      "back": {
+        "top_left": [2100, 600],
+        "top_right": [3600, 600],
+        "bottom_left": [2100, 2800],
+        "bottom_right": [3600, 2800]
+      }
+    },
+    "seam_zones": [
+      {"x": 1200, "y": 0, "width": 80, "height": 5000, "name": "center_seam"}
+    ],
+    "bleed": 40,
+    "recommended_for": ["bold_graphics", "logos", "text_designs", "geometric_patterns"]
+  },
+  "sweatpants": {
+    "name": "All-Over Print Sweatpants",
+    "dimensions": {
+      "width": 3600,
+      "height": 7200,
+      "dpi": 300
+    },
+    "print_areas": {
+      "left_leg_front": {
+        "top_left": [200, 200],
+        "top_right": [1700, 200],
+        "bottom_left": [200, 7000],
+        "bottom_right": [1700, 7000]
+      },
+      "right_leg_front": {
+        "top_left": [1900, 200],
+        "top_right": [3400, 200],
+        "bottom_left": [1900, 7000],
+        "bottom_right": [3400, 7000]
+      }
+    },
+    "seam_zones": [
+      {"x": 1750, "y": 0, "width": 100, "height": 7200, "name": "center_seam"},
+      {"x": 900, "y": 0, "width": 60, "height": 7200, "name": "left_inner_seam"},
+      {"x": 2700, "y": 0, "width": 60, "height": 7200, "name": "right_inner_seam"}
+    ],
+    "bleed": 40,
+    "recommended_for": ["patterns", "textures", "abstract", "repeating_designs"]
+  },
+  "shorts": {
+    "name": "All-Over Print Shorts",
+    "dimensions": {
+      "width": 3600,
+      "height": 4000,
+      "dpi": 300
+    },
+    "print_areas": {
+      "left_leg": {
+        "top_left": [200, 200],
+        "top_right": [1700, 200],
+        "bottom_left": [200, 3800],
+        "bottom_right": [1700, 3800]
+      },
+      "right_leg": {
+        "top_left": [1900, 200],
+        "top_right": [3400, 200],
+        "bottom_left": [1900, 3800],
+        "bottom_right": [3400, 3800]
+      }
+    },
+    "seam_zones": [
+      {"x": 1750, "y": 0, "width": 100, "height": 4000, "name": "center_seam"}
+    ],
+    "bleed": 35,
+    "recommended_for": ["bright_patterns", "summer_designs", "bold_colors", "tropical"]
+  },
+  "tank": {
+    "name": "All-Over Print Tank Top",
+    "dimensions": {
+      "width": 3200,
+      "height": 4500,
+      "dpi": 300
+    },
+    "print_areas": {
+      "front": {
+        "top_left": [300, 400],
+        "top_right": [1500, 400],
+        "bottom_left": [300, 2800],
+        "bottom_right": [1500, 2800]
+      },
+      "back": {
+        "top_left": [1700, 400],
+        "top_right": [2900, 400],
+        "bottom_left": [1700, 2800],
+        "bottom_right": [2900, 2800]
+      }
+    },
+    "seam_zones": [
+      {"x": 900, "y": 0, "width": 60, "height": 4500, "name": "side_seam_left"},
+      {"x": 2300, "y": 0, "width": 60, "height": 4500, "name": "side_seam_right"}
+    ],
+    "bleed": 30,
+    "recommended_for": ["vertical_designs", "athletic", "fitness", "sport_graphics"]
+  },
+  "joggers": {
+    "name": "All-Over Print Joggers",
+    "dimensions": {
+      "width": 3600,
+      "height": 7000,
+      "dpi": 300
+    },
+    "print_areas": {
+      "left_leg": {
+        "top_left": [200, 200],
+        "top_right": [1700, 200],
+        "bottom_left": [200, 6800],
+        "bottom_right": [1700, 6800]
+      },
+      "right_leg": {
+        "top_left": [1900, 200],
+        "top_right": [3400, 200],
+        "bottom_left": [1900, 6800],
+        "bottom_right": [3400, 6800]
+      }
+    },
+    "seam_zones": [
+      {"x": 1750, "y": 0, "width": 100, "height": 7000, "name": "center_seam"}
+    ],
+    "bleed": 40,
+    "recommended_for": ["active_wear", "street_style", "modern_patterns", "athletic"]
+  }
+}
